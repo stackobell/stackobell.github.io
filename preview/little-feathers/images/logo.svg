@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Little Feathers">
+  <circle cx="24" cy="24" r="23" fill="#e7eee5"/>
+  <path d="M33 10c-9 1-17 8-18 19l-2 9 3-1c1-3 2-5 4-7 7-1 12-6 13-13 0-3 0-5 0-7z" fill="#5f7d66"/>
+  <path d="M14 37 L30 14" stroke="#fbf7f2" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+  <path d="M20 28l5-1M22 24l5-1M24.5 20.5l4-1" stroke="#fbf7f2" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

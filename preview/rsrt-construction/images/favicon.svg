@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="RSRT Construction">
+  <rect width="48" height="48" rx="3" fill="#1c2226"/>
+  <path d="M8 30 L24 16 L40 30" fill="none" stroke="#f08a24" stroke-width="4" stroke-linejoin="miter"/>
+  <rect x="14" y="31" width="20" height="4" fill="#f2f1ee"/>
+  <rect x="14" y="37" width="9" height="4" fill="#f2f1ee"/>
+  <rect x="25" y="37" width="9" height="4" fill="#f2f1ee"/>
+</svg>

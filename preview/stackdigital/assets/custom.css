@@ -1,0 +1,57 @@
+/* =====================================================================
+   stáckDIGITAL own site: design tweaks for this site only.
+   Loaded after the engine's site.css and the theme from site.yml.
+
+   Editorial layout: one aligned column, black rules between sections,
+   uppercase nav, buttons and form labels. Selectors are scoped to
+   .layout-editorial, the body class set by theme.layout in site.yml.
+   ===================================================================== */
+
+.layout-editorial .wrap, .layout-editorial .wrap.narrow { max-width: 1080px; }
+
+/* Header and footer: black rules, flat footer */
+.layout-editorial .site-header, .layout-editorial .site-footer { border-color: var(--text); }
+.layout-editorial .site-footer { background: var(--bg); }
+
+/* Navigation */
+.layout-editorial .nav-main a { text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; font-size: .85rem; }
+.layout-editorial .mobile-menu a { text-transform: uppercase; letter-spacing: 0.04em; font-weight: 800; }
+@media (max-width: 1200px) { .layout-editorial .nav-main a { font-size: .74rem; } .layout-editorial .nav-main { gap: 14px; } }
+.layout-editorial .nav-cta { text-transform: uppercase; letter-spacing: .05em; }
+
+/* Buttons */
+.layout-editorial .btn { text-transform: uppercase; letter-spacing: .05em; font-weight: 800; font-size: .95rem; }
+/* Keep the engine's bigger full-width buttons on phones (this file loads last, so restate it) */
+@media (max-width: 860px) { .layout-editorial .actions .btn { font-size: 1.05rem; } }
+
+/* Sections: tighter spacing, black rule above each one */
+.layout-editorial .sec { padding: clamp(40px, 5vw, 56px) 0; }
+.layout-editorial .sec:not(.hero):not(.page-head):not(.cta-band) > .wrap { border-top: 1px solid var(--text); padding-top: clamp(36px, 4vw, 45px); }
+.layout-editorial .page-head + .sec > .wrap { border-top: 0 !important; padding-top: 0 !important; }
+
+/* Page heads */
+.layout-editorial .page-head { padding-top: clamp(40px, 6vw, 64px); }
+.layout-editorial .page-head .hero-text { color: var(--text); font-size: clamp(1.15rem, 1.8vw, 1.35rem); font-weight: 500; max-width: 760px; }
+.layout-editorial .page-head .hero-text + .hero-text { color: var(--muted); font-size: 1.05rem; }
+
+/* Type */
+.layout-editorial h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.layout-editorial .lead { color: var(--text); font-weight: 500; }
+.layout-editorial .prose p, .layout-editorial .faq-a { font-size: 1.1rem; line-height: 1.7; }
+
+/* FAQ */
+.layout-editorial .faq-a p + p { margin-top: 12px; }
+.layout-editorial .faq summary:hover { color: var(--accent); }
+
+/* CTA band */
+.layout-editorial .cta-band { margin-top: clamp(24px, 4vw, 40px); }
+.layout-editorial .cta-band h2 { font-size: clamp(1.4rem, 2.4vw, 1.8rem); }
+.layout-editorial .cta-inner p { max-width: 560px; }
+
+/* Contact form */
+.layout-editorial .form label { text-transform: uppercase; font-size: .8rem; letter-spacing: .05em; font-weight: 700; }
+.layout-editorial .form input, .layout-editorial .form select, .layout-editorial .form textarea { border-color: var(--text); background: transparent; text-transform: none; letter-spacing: 0; }
+.layout-editorial .card { background: transparent; }
+
+/* About: black frame round the portrait */
+.split-small-media .split-img { border: 1px solid var(--text); }

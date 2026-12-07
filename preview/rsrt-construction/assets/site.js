@@ -1,14 +1,23 @@
 // stáckDIGITAL quick-site template: menu, gallery filters, lightbox. No libraries.
 (function () {
-    // Mobile menu
+    // Mobile menu: full-screen overlay
     var burger = document.querySelector('.hamburger');
     var menu = document.getElementById('mobile-menu');
+    function setMenu(open) {
+        menu.classList.toggle('open', open);
+        burger.classList.toggle('active', open);
+        document.body.classList.toggle('menu-open', open);
+        burger.setAttribute('aria-expanded', String(open));
+        burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
     if (burger && menu) {
-        burger.addEventListener('click', function () {
-            var open = menu.classList.toggle('open');
-            burger.classList.toggle('active', open);
-            burger.setAttribute('aria-expanded', open);
-            burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        burger.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
+        menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); burger.focus(); }
+        });
+        window.addEventListener('resize', function () {
+            if (window.innerWidth > 860 && menu.classList.contains('open')) setMenu(false);
         });
     }
 

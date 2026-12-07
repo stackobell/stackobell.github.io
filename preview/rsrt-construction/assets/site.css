@@ -64,6 +64,33 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .mobile-menu a { text-decoration: none; font-weight: 600; font-size: 1.1rem; }
 .mobile-menu a.btn { font-size: 1rem; text-align: center; }
 
+/* Full-screen mobile menu: big stacked buttons that fill the phone */
+body.menu-open { overflow: hidden; }
+@media (max-width: 860px) {
+    .brand, .hamburger { position: relative; z-index: 101; }
+    .mobile-menu {
+        position: fixed; inset: 0; height: 100vh; height: 100dvh;
+        padding: 88px 5% max(28px, env(safe-area-inset-bottom));
+        gap: 12px; align-items: stretch; overflow-y: auto;
+        border: 0; box-shadow: none; z-index: 99;
+    }
+    .mobile-menu a, .mobile-menu a.btn {
+        display: flex; align-items: center; justify-content: space-between;
+        flex: 1 1 0; min-height: 64px; max-height: 110px; width: 100%;
+        padding: 0 22px; border: 2px solid var(--text); border-radius: var(--radius);
+        background: transparent; color: var(--text);
+        font-size: 1.1rem; font-weight: 700; text-align: left; line-height: 1.2;
+        transition: background-color .15s, color .15s; transform: none; box-shadow: none;
+    }
+    .mobile-menu a::after { content: "\2192"; font-size: 1.3rem; font-weight: 400; opacity: .45; margin-left: 14px; }
+    .mobile-menu a:active { background: var(--text); color: var(--bg); }
+    .mobile-menu a.btn { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+    .mobile-menu a.btn::after { opacity: .75; }
+}
+@media (max-width: 860px) and (max-height: 560px) {
+    .mobile-menu a, .mobile-menu a.btn { flex: 0 0 auto; min-height: 56px; }
+}
+
 /* Buttons */
 .btn {
     display: inline-block; text-decoration: none; cursor: pointer;
